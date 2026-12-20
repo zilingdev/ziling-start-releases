@@ -1,0 +1,127 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate release packages
+        id: validate
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "${GITHUB_REF_NAME}" != "main" ]]; then
+            echo "::error::请只在 main 分支运行 Release 工作流（当前：${GITHUB_REF_NAME}）"
+            exit 1
+          fi
+
+          shopt -s nullglob
+          chrome=(packages/ziling-start-chrome-*.zip)
+          edge=(packages/ziling-start-edge-*.zip)
+          firefox=(packages/ziling-start-firefox-*.xpi)
+
+          if [[ ${#chrome[@]} -ne 1 || ${#edge[@]} -ne 1 || ${#firefox[@]} -ne 1 ]]; then
+            echo "::error::packages/ 中每个平台必须恰好包含一个安装包"
+            exit 1
+          fi
+
+          chrome_file="${chrome[0]}"
+          edge_file="${edge[0]}"
+          firefox_file="${firefox[0]}"
+
+          version="${chrome_file#packages/ziling-start-chrome-}"
+          version="${version%.zip}"
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::无法从安装包文件名识别版本号：${version}"
+            exit 1
+          fi
+
+          if [[ "$edge_file" != "packages/ziling-start-edge-${version}.zip" || "$firefox_file" != "packages/ziling-start-firefox-${version}.xpi" ]]; then
+            echo "::error::Chrome / Edge / Firefox 安装包版本不一致"
+            exit 1
+          fi
+
+          if ! grep -Fq "当前版本 **v${version}**" README.md; then
+            echo "::error::README.md 中的当前版本与安装包版本 v${version} 不一致"
+            exit 1
+          fi
+
+          for archive in "$chrome_file" "$edge_file" "$firefox_file"; do
+            manifest_version="$(unzip -p "$archive" manifest.json | jq -r '.version // empty')"
+            if [[ "$manifest_version" != "$version" ]]; then
+              echo "::error::${archive} 的 manifest 版本 ${manifest_version:-<空>} 与 ${version} 不一致"
+              exit 1
+            fi
+            listing="$(unzip -Z1 "$archive")"
+            for required in LICENSE THIRD_PARTY_NOTICES.md; do
+              if ! grep -Fxq "$required" <<< "$listing"; then
+                echo "::error::${archive} 缺少 ${required}"
+                exit 1
+              fi
+            done
+          done
+
+          sha256sum -c SHA256SUMS.txt
+
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "校验通过：v${version}"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.validate.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          tag="v${VERSION}"
+          files=(
+            "packages/ziling-start-chrome-${VERSION}.zip"
+            "packages/ziling-start-edge-${VERSION}.zip"
+            "packages/ziling-start-firefox-${VERSION}.xpi"
+            "SHA256SUMS.txt"
+          )
+
+          notes="$(mktemp)"
+          {
+            printf '## 紫灵起始页 v%s\n\n' "$VERSION"
+            printf '适用范围：Chrome / Edge / Firefox（Firefox 需 142 及以上版本）。\n\n'
+            printf -- '- 安装步骤、权限与隐私说明：[README](https://github.com/%s#下载安装)\n' "$GITHUB_REPOSITORY"
+            printf -- '- 文件校验：下载 `SHA256SUMS.txt` 后执行 `shasum -a 256 -c SHA256SUMS.txt`\n\n'
+            printf '请仅从本仓库下载官方发布包；完整更新日志见应用内「偏好设置 → 更新日志」。\n'
+          } > "$notes"
+
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release ${tag} 已存在，更新安装包、校验文件与说明"
+            gh release upload "$tag" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" \
+              --title "紫灵起始页 ${tag}" \
+              --notes-file "$notes"
+          else
+            echo "创建 Release ${tag}"
+            gh release create "$tag" "${files[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "紫灵起始页 ${tag}" \
+              --notes-file "$notes"
+          fi
+
+          {
+            printf '### 已发布 紫灵起始页 %s\n\n' "$tag"
+            printf 'Release：https://github.com/%s/releases/tag/%s\n\n' "$GITHUB_REPOSITORY" "$tag"
+            printf '附件：Chrome / Edge / Firefox 安装包与 `SHA256SUMS.txt`\n'
+          } >> "$GITHUB_STEP_SUMMARY"
