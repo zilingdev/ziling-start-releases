@@ -1,10 +1,10 @@
 <div align="center">
   <img src="assets/icon128.png" width="96" alt="紫灵起始页图标" />
   <h1>紫灵 · 起始页</h1>
-  <p>紫灵的浏览器起始页：搜索聚合、快捷启动、便签倒数日与桌面小组件。</p>
+  <p>紫灵的浏览器起始页：搜索聚合、自由首页组件、快捷启动、英语打字与小游戏。</p>
   <p>作者：ziling（<a href="https://github.com/zilingdev">GitHub @zilingdev</a>）</p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.1.0-7c5cff?style=flat-square" alt="version" />
+    <img src="https://img.shields.io/badge/version-0.2.0-7c5cff?style=flat-square" alt="version" />
     <img src="https://img.shields.io/badge/platform-Chrome%20%7C%20Edge%20%7C%20Firefox-2ea44f?style=flat-square" alt="platform" />
     <img src="https://img.shields.io/badge/license-Proprietary-red?style=flat-square" alt="license" />
   </p>
@@ -16,17 +16,17 @@
 
 ## 下载安装
 
-当前版本 **v0.1.0**，适用于 Chrome、Edge 与 Firefox（Firefox 需 142 及以上版本）。Safari 需要 Apple 开发者签名，暂不提供。
+当前版本 **v0.2.0**，适用于 Chrome、Edge 与 Firefox（Firefox 需 142 及以上版本）。Safari 需要 Apple 开发者签名，暂不提供。
 
 | 浏览器 | 安装包 | 安装方式 |
 | --- | --- | --- |
-| Chrome | [ziling-start-chrome-0.1.0.zip](https://github.com/zilingdev/ziling-start-releases/releases/latest/download/ziling-start-chrome-0.1.0.zip) | 解压后通过「加载已解压的扩展程序」安装 |
-| Edge | [ziling-start-edge-0.1.0.zip](https://github.com/zilingdev/ziling-start-releases/releases/latest/download/ziling-start-edge-0.1.0.zip) | 解压后通过「加载解压缩的扩展」安装 |
-| Firefox | [ziling-start-firefox-0.1.0.xpi](https://github.com/zilingdev/ziling-start-releases/releases/latest/download/ziling-start-firefox-0.1.0.xpi) | 临时加载，或关闭签名检查后长期安装 |
+| Chrome | [ziling-start-chrome-0.2.0.zip](https://github.com/zilingdev/ziling-start-releases/releases/latest/download/ziling-start-chrome-0.2.0.zip) | 解压后通过「加载已解压的扩展程序」安装 |
+| Edge | [ziling-start-edge-0.2.0.zip](https://github.com/zilingdev/ziling-start-releases/releases/latest/download/ziling-start-edge-0.2.0.zip) | 解压后通过「加载解压缩的扩展」安装 |
+| Firefox | [ziling-start-firefox-0.2.0.xpi](https://github.com/zilingdev/ziling-start-releases/releases/latest/download/ziling-start-firefox-0.2.0.xpi) | 临时加载，或关闭签名检查后长期安装 |
 
 ### Chrome
 
-1. 下载 `ziling-start-chrome-0.1.0.zip` 并解压到一个固定目录（安装后不要删除或移动该目录）。
+1. 下载 `ziling-start-chrome-0.2.0.zip` 并解压到一个固定目录（安装后不要删除或移动该目录）。
 2. 在地址栏打开 `chrome://extensions/`。
 3. 打开右上角的「开发者模式」。
 4. 点击「加载已解压的扩展程序」，选择刚刚解压出的目录。
@@ -36,7 +36,7 @@
 
 ### Edge
 
-1. 下载 `ziling-start-edge-0.1.0.zip` 并解压到一个固定目录，安装后不要删除或移动该目录。
+1. 下载 `ziling-start-edge-0.2.0.zip` 并解压到一个固定目录，安装后不要删除或移动该目录。
 2. 在地址栏打开 `edge://extensions/`。
 3. 打开左侧的「开发人员模式」。
 4. 点击「加载解压缩的扩展」，选择解压出的目录。
@@ -49,13 +49,13 @@
 **方式一：临时加载（适用于标准版、Beta 等所有版本）**
 
 1. 在地址栏打开 `about:debugging#/runtime/this-firefox`。
-2. 点击「临时载入附加组件…」，选择下载的 `ziling-start-firefox-0.1.0.xpi`；若无法识别 `.xpi`，可将其解压后选择其中的 `manifest.json`。
+2. 点击「临时载入附加组件…」，选择下载的 `ziling-start-firefox-0.2.0.xpi`；若无法识别 `.xpi`，可将其解压后选择其中的 `manifest.json`。
 3. 新标签页即可生效。此方式在 Firefox 重启后失效，需要重新临时载入。
 
 **方式二：长期安装（仅适用于 Firefox ESR / 开发者版 / Nightly / Unbranded 版本）**
 
 1. 在地址栏打开 `about:config`，接受风险提示后搜索 `xpinstall.signatures.required`，将其设为 `false`。
-2. 打开 `about:addons`，点击右上角齿轮图标，选择「从文件安装附加组件…」，选中 `ziling-start-firefox-0.1.0.xpi`。
+2. 打开 `about:addons`，点击右上角齿轮图标，选择「从文件安装附加组件…」，选中 `ziling-start-firefox-0.2.0.xpi`。
 3. 重启 Firefox 后扩展仍会保留。
 
 > 标准版与 Beta 版 Firefox 不允许长期安装未签名扩展，这是 Mozilla 的平台限制；请使用方式一临时加载，或换用 ESR / 开发者版 / Nightly。
@@ -66,17 +66,19 @@
 
 - **Chrome / Edge**：用新版安装包内容覆盖原解压目录，再在扩展管理页点击刷新。
 - **Firefox**：临时加载的扩展在重启后需重新载入新版；长期安装的版本可在 `about:addons` 中移除后安装新版。
-- 捷径、便笺、倒数日、偏好设置等数据保存在浏览器本地（localStorage / IndexedDB），自定义壁纸仅存于本机，不会上传服务器。可在「偏好设置 → 数据管理」中导出备份。
+- 捷径、便笺、倒数日、偏好设置、英语打字练习进度与小游戏最高分等数据保存在浏览器本地（localStorage / IndexedDB），自定义壁纸仅存于本机，不会上传服务器。可在「偏好设置 → 数据管理」中导出备份（小游戏与英语打字记录不随配置导出）。
 - 本扩展不接入自建在线更新服务器；可在「偏好设置 → 关于与更新」中手动检查更新，或开启启动时自动检查（默认开启，每天最多检查一次，仅向 GitHub 请求公开的最新 Release 信息；GitHub API 限流或不可用时回退读取发布仓库 README 中的当前版本号）。发现新版本时可直接前往对应 Release 下载，也可前往 [最新 Release](https://github.com/zilingdev/ziling-start-releases/releases/latest) 手动下载；历史版本可在 [Releases](https://github.com/zilingdev/ziling-start-releases/releases) 页面查看。
 
 ## 功能简介
 
 - **搜索聚合**：支持 Bing、百度、Google、DuckDuckGo、B 站、知乎、GitHub、淘宝、小红书等引擎，支持搜索联想、直接输入网址访问、计算器与翻译等结果。
-- **快捷启动与 Dock**：多级收纳夹、自定义图标与文字图标、紫府面板（可调整行列数）、Dock 样式与放大动效。
-- **便笺与倒数日**：置顶卡片、拖拽排序、Markdown 风格手札。
-- **壁纸与外观**：内置壁纸、自定义本地图片/视频、图片 URL、渐变、必应每日壁纸、轮播与模糊遮罩；多种主题色与液态玻璃风格。
-- **桌面小组件**：时钟（秒数、24 小时制、农历、粗细可选）、语录、天气（IP 定位或手动选择城市，可拖拽到四角）、花瓣与光晕特效。
-- **数据导入导出**：支持导出/导入配置备份，也可从浏览器导出的 HTML 书签文件导入，保留多级收纳夹层级并自动去重。
+- **首页自由网格与组件市场**：首页为响应式自由网格画布，组件支持拖动、0.5–4 格缩放、自动让位、同尺寸叠放与自动轮换、点击放大与隐藏 / 恢复，不同屏幕宽度独立记忆布局；组件市场集中管理时钟、搜索、一言、天气、日历、3D 月相、便笺、倒数日、英语打字、恐龙快跑与宇宙战机共 11 个组件。天气支持 IP 定位或手动选择城市、当前详细指标与未来 7 天预报；日历支持今日 / 周 / 月 / 年视图、农历、节气、节日、法定假日与调休；3D 月相使用 WebGL 实时渲染真实月面与天平动，可切换「仅显示月球」。
+- **紫府与 Dock**：多级收纳夹、自定义图标与文字图标，默认预置「凡修小栈」与「实用工具」两个收纳夹，「实用工具」内含 DeepSeek、豆包、Kimi、DeepL 翻译、百度网盘、QQ 邮箱、高德地图、铁路 12306、淘宝、京东、网易云音乐与微信读书 12 个常用捷径；紫府支持搜索、分页、混合拖拽排序与拖拽归类；Dock 与紫府相互独立，默认不预置「实用工具」，可手动添加 / 移除捷径与收纳夹，支持液态玻璃、iOS 玻璃、清透玻璃与经典四种质感、放大动效与添加按钮显隐。
+- **便笺与倒数日**：置顶卡片、拖拽排序、Markdown 风格手札；倒数日支持细节视图与近 12 周倒数热力图。
+- **小游戏**：恐龙快跑与宇宙战机两款 Canvas 小游戏，支持键盘、鼠标 / 触屏与标准手柄（含震动反馈），可分别启用或叠放在同一槽位。
+- **英语打字**：原生离线组件，内置 Word Atlas 词库（7,206 词）与 8 类考试、CEFR 六级、19 个主题分类，支持看词跟打 / 默写、英美音朗读、合成音效、艾宾浩斯记忆曲线复习、WPM 与错词统计，以及完整键盘操作。
+- **壁纸与外观**：内置壁纸、自定义本地图片/视频、图片 URL、渐变、必应每日壁纸（每天自动获取一次，支持手动刷新）、轮播与模糊遮罩；多种主题色与液态玻璃风格；7 套节日限定特效及预览；极简模式只保留壁纸与搜索栏。
+- **数据导入导出**：支持导出/导入配置备份，也可从浏览器导出的 HTML 书签文件导入（扩展内可直接读取当前书签），保留多级收纳夹层级并自动去重。
 - **更新与入口**：设置页提供 GitHub 发布仓库入口与「关于与更新」区块，可查看当前版本、开关自动检查更新（启动时每天最多检查一次）并手动检查；发现新版本时扩展给出提示与 Release 下载入口，网页版提示刷新页面更新，两端同步支持。
 
 ## 权限与隐私
@@ -106,7 +108,7 @@
 shasum -a 256 -c SHA256SUMS.txt
 
 # Windows PowerShell（以 Chrome 版为例，结果应与 SHA256SUMS.txt 一致）
-Get-FileHash .\packages\ziling-start-chrome-0.1.0.zip -Algorithm SHA256
+Get-FileHash .\packages\ziling-start-chrome-0.2.0.zip -Algorithm SHA256
 ```
 
 ## 常见问题
